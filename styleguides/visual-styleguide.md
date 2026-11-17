@@ -17,7 +17,7 @@
     - Плашки шагов не перекрывают логотип, заголовки и текст интерфейса.
     - Параметры плашки:
         - Форма: `Ellipse`.
-        - Dimensions: `W = H`
+        - Dimensions: `W = H`.
         - Fill: `FFFFFF`, `100%`.
         - Layer blur: `3 px`.
         - Drop shadow:
@@ -28,7 +28,7 @@
     - Параметры цифры:
         - Fill: `000000`, `100%`.
         - Layer blur: `1 px`.
-        - Fonts: `Itim`.
+        - Font: `Itim`.
 - **Скрытие личных данных (блюр)**
     - Форма: `Rectangle`.
     - Fill: `FFFFFF`, `1%`.
