@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info:
+  title: Яндекс Музыка API
+  version: 1.0.0
+  description: Спецификация методов управления плейлистами и треками.
+
+servers:
+  - url: https://yandex.net
+
+paths:
+  /playlists:
+    post:
+      summary: Создать новый плейлист
+      tags:
+        - Плейлисты
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlaylistRequest'
+      responses:
+        '201':
+          description: Плейлист успешно создан
+        '400':
+          description: Некорректные данные в запросе
+        '401':
+          description: Пользователь не авторизован
+
+  /tracks/{trackId}:
+    delete:
+      summary: Удалить трек из библиотеки
+      tags:
+        - Треки
+      parameters:
+        - name: trackId
+          in: path
+          required: true
+          description: Уникальный идентификатор трека
+          schema:
+            type: integer
+            example: 5042
+      responses:
+        '204':
+          description: Трек успешно удален
+        '404':
+          description: Трек с указанным ID не найден
+
+components:
+  schemas:
+    PlaylistRequest:
+      type: object
+      required:
+        - title
+      properties:
+        title:
+          type: string
+          example: Вечерний чилл
+        isPublic:
+          type: boolean
+          example: false
