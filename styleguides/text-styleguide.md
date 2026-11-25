@@ -23,17 +23,18 @@
         - Отличать дефис (`-`), среднее тире (`–`) и длинное тире (`—`).
     - Кавычки
         - Использовать кавычки-елочки (`«»`), а внутри них кавычки-лапки (`„“`).
-    - Чистка текста с помощью статей и онлайн-редакторов.
-- **Фото**
+    - При необходимости чистка текста с помощью статей и онлайн-редакторов.
+- **Иконки**
     - Height (высота) иконок в инструкциях: `30`. 
-      > `<img src="name-photo.png" height="30" alt="Иконка">`.
+      > `<img src="icon-<name>-pc/mob.png" height="30" alt="Иконка">`.
 - **Названия файлов**
-    - Руководство пользователя: `user-guide-create/delete/patch/get-resource.md`.
-    - REST API: `api-create/delete/patch/get-resource-method.md`.
-    - OpenAPI: `openapi-create/delete/patch/get-resource-method.yaml`.
-    - Скриншоты: `pc/mob-create/delete/patch/get-resource.png`.
-    - Иконки: `icon-name-pc/mob.png`.
-    - Стайлгайды: `text/visual-styleguide.md`, `openapi-styleguide.yaml`.
+    - Руководство пользователя: `user-guide-<action>-<resource>.md`.
+    - REST API: `restapi-<action>-<resource>-<method>.md`.
+    - OpenAPI: `openapi-<action>-<resource>-<method>.yaml`.
+    - Скриншоты: `pc/mob-<action>-<resource>.png`.
+    - Иконки: `icon-<name>-pc/mob.png`.
+    - Стайлгайды: `text/visual/restapi-styleguide.md`, `openapi-styleguide.yaml`.
+        > *Примечание.* Вместо `<action>` подставляется глагол действия (`create`, `add`, `save`, `update`, `edit` и др.), вместо `<resource>` — название ресурса (`board`, `playlist`, `track` и др.), вместо `<method>` — название метода (`post`, `delete`, `get`, `patch`, `put`), вместо `<name>` — название иконки (`collection`, `back` и др.).
 - **Частые вопросы**
     - Ответ начинается с «Да» или «Нет», затем пишется краткое (если возможно) пояснение.
 - **Проблемы и решения**
