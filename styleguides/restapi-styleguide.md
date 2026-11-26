@@ -90,4 +90,4 @@
 - `<type>` — тип данных (`string`, `integer`, `boolean`, `array`, `object`).
 - `<example_value>` — пример значения для поля (`"Мой плейлист"`, `true`, `10`).
 - `<param_name>` — имя параметра пути в эндпоинте (`board_id`, `playlist_id`).
-- `<Content-Type>` при GET-запросах удаляется.
+- `<Content-Type>`, `## Параметры тела запроса` и `## Запрос` при GET-запросах удаляется.
