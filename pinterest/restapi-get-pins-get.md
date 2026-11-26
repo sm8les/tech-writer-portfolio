@@ -46,7 +46,7 @@ GET /v5/boards/{board_id}/pins
     "items": [
         {
         "id": "987654321098",
-        "title": "Идеи для минималистичного рабочего стола",
+        "title": "Приготовление торта",
         "link": "https://example.com",
         "created_at": "2026-11-26T07:00:00Z"
         }
