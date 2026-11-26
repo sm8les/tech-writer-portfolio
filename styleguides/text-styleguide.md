@@ -28,9 +28,9 @@
     - Height (высота) иконок в инструкциях: `30`. 
       > `<img src="icon-<name>-pc/mob.png" height="30" alt="Иконка">`.
 - **Названия файлов**
-    - Руководство пользователя: `user-guide-<action>-<resource>.md`.
-    - Скриншоты: `<action>-<resource>-pc/mob.png`.
-    - Иконки: `icon-<name>-pc/mob.png`.
+    - Руководство пользователя: `userguide-<action>-<resource>.md`.
+    - Скриншоты: `screen-pc/mob-<action>-<resource>.png`.
+    - Иконки: `icon-pc/mob-<name>.png`.
     - REST API: `restapi-<action>-<resource>-<method>.md`.
     - OpenAPI: `openapi-<action>-<resource>-<method>.yaml`.
     - Стайлгайды: `text/visual/restapi-styleguide.md`, `openapi-styleguide.yaml`.
