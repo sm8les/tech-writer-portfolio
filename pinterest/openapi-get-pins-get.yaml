@@ -1,7 +1,7 @@
 
 openapi: 3.0.3
 info:
-  title: Pinterest API Pins
+  title: Pinterest API Get Pins
   version: 1.0.0
   description: >
     REST API для управления пинами пользователя.
@@ -84,7 +84,7 @@ components:
           example: "987654321098"
         title:
           type: string
-          example: Идеи для минималистичного рабочего стола
+          example: Приготовление торта
         link:
           type: string
           example: https://example.com
