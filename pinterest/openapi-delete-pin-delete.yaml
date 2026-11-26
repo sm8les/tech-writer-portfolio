@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Pinterest API Delete Pin
+  version: 1.0.0
+  description: >
+    REST API для управления пинами пользователя.
+servers:
+ - url: http://pinterest.com/v5
+paths:
+  /boards/{board_id}/pins/{pin_id}:
+    delete:
+      summary: Удаление пина с доски
+      description: Удаляет пин с указанной доски пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: board_id
+         in: path
+         required: true
+         description: Уникальный идентификатор доски.
+         schema:
+           type: integer
+           example: 10
+       - name: pin_id
+         in: path
+         required: true
+         description: Уникальный идентификатор пина.
+         schema:
+           type: string
+           example: "123456789"
+      responses:
+        '204':
+          description: Пин успешно удален с доски. Тело ответа отсутствует.
+        '401':
+          description: Не передан токен авторизации или указан недействительный токен.
+        '404':
+          description: Доска с указанным `board_id` или пин с указанным `pin_id` не найдены.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
