@@ -29,10 +29,10 @@
       > `<img src="icon-<name>-pc/mob.png" height="30" alt="Иконка">`.
 - **Названия файлов**
     - Руководство пользователя: `user-guide-<action>-<resource>.md`.
+    - Скриншоты: `<action>-<resource>-pc/mob.png`.
+    - Иконки: `icon-<name>-pc/mob.png`.
     - REST API: `restapi-<action>-<resource>-<method>.md`.
     - OpenAPI: `openapi-<action>-<resource>-<method>.yaml`.
-    - Скриншоты: `pc/mob-<action>-<resource>.png`.
-    - Иконки: `icon-<name>-pc/mob.png`.
     - Стайлгайды: `text/visual/restapi-styleguide.md`, `openapi-styleguide.yaml`.
         > *Примечание.* Вместо `<action>` подставляется глагол действия (`create`, `add`, `save`, `update`, `edit` и др.), вместо `<resource>` — название ресурса (`board`, `playlist`, `track` и др.), вместо `<method>` — название метода (`post`, `delete`, `get`, `patch`, `put`), вместо `<name>` — название иконки (`collection`, `back` и др.).
 - **Частые вопросы**
