@@ -1,0 +1,96 @@
+
+openapi: 3.0.3
+info:
+  title: Pinterest API Pins
+  version: 1.0.0
+  description: >
+    REST API для управления пинами пользователя.
+servers:
+ - url: http://pinterest.com/v5
+paths:
+  /boards/{board_id}/pins:
+    get:
+      summary: Получение списка пинов с доски
+      description: Возвращает список пинов с доски пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: board_id
+         in: path
+         required: true
+         description: Уникальный идентификатор доски.
+         schema:
+           type: string
+           example: "123456789"
+       - name: limit
+         in: query
+         required: false
+         description: Количество пинов на одной странице (от 1 до 100).
+         schema:
+           type: integer
+           default: 20
+       - name: offset
+         in: query
+         required: false
+         description: Количество пинов, которое нужно пропустить от начала списка.
+         schema:
+           type: integer
+           default: 0  
+      responses:
+        '200':
+          description: Список пинов получен.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BoardPinsResponse'
+        '400':
+          description: Неверное значение параметра запроса.
+        '401':
+          description: Не передан токен авторизации или указан недействительный токен.
+        '404':
+          description: Доска с указанным `board_id` не найдена.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    BoardPinsResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pin'
+        total:
+          type: integer
+          example: 60
+        limit:
+          type: integer
+          example: 20
+        offset:
+          type: integer
+          example: 0
+    Pin:
+      type: object
+      required:
+      - id
+      - title
+      - link
+      - created_at
+      properties:
+        id:
+          type: string
+          example: "987654321098"
+        title:
+          type: string
+          example: Идеи для минималистичного рабочего стола
+        link:
+          type: string
+          example: https://example.com
+        created_at:
+          format: date-time
+          type: string
+          example: "2026-11-26T07:00:00Z"
+
+    
