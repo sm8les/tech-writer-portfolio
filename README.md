@@ -25,10 +25,16 @@
 ##### 1.2.1. REST API
 
 - **[Создание плейлиста](yandex-music/restapi-create-playlist-post.md)** — описание метода `POST`.
+- **[Удаление трека из плейлиста](yandex-music/restapi-delete-track-delete.md)** — описание метода `DELETE`.
+- **[Получение списка треков в плейлисте](yandex-music/restapi-get-tracks-get.md)** — описание метода `GET`.
+- **[Обновление плейлиста](yandex-music/restapi-update-playlist-patch.md)** — описание метода `PATCH`.
 
 ##### 1.2.2. OpenAPI 3.0
 
 - **[Создание плейлиста](yandex-music/openapi-create-playlist-post.yaml)** — описание метода `POST /v1/playlists` в формате `YAML`.
+- **[Удаление трека из плейлиста](yandex-music/openapi-delete-track-delete.yaml)** — описание метода `DELETE /v1/playlists/{playlist_id}/tracks/{track_id}` в формате `YAML`.
+- **[Получение списка треков в плейлисте](yandex-music/openapi-get-tracks-get.yaml)** — описание метода `GET /v1/playlists/{playlist_id}/tracks` в формате `YAML`.
+- **[Обновление плейлиста](yandex-music/openapi-update-playlist-patch.yaml)** — описание метода `PATCH /v1/playlists/{playlist_id}` в формате `YAML`.
 
 ---
 

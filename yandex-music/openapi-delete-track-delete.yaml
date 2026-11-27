@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Яндекс Музыка API Delete Track
+  version: 1.0.0
+  description: >
+    REST API для управления треками пользователя.
+servers:
+ - url: https://yandex.ru/v1
+paths:
+  /playlists/{playlist_id}/tracks/{track_id}:
+    delete:
+      summary: Удаление трека из плейлиста
+      description: Удаляет трек из указанного плейлиста пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: playlist_id
+         in: path
+         required: true
+         description: Уникальный идентификатор плейлиста.
+         schema:
+           type: integer
+           example: 10
+       - name: track_id
+         in: path
+         required: true
+         description: Уникальный идентификатор трека.
+         schema:
+           type: string
+           example: "123456789"
+      responses:
+        '204':
+          description: Трек успешно удален из плейлиста. Тело ответа отсутствует.
+        '401':
+          description: Не передан токен авторизации или указан недействительный токен.
+        '404':
+          description: Плейлист с указанным `playlist_id` или трек с указанным `track_id` не найдены.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
