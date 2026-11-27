@@ -20,8 +20,8 @@ paths:
          required: true
          description: Уникальный идентификатор доски.
          schema:
-           type: string
-           example: "123456789"
+           type: integer
+           example: "12"
        - name: limit
          in: query
          required: false
