@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: Яндекс Музыка API Update Playlist
+  version: 1.0.0
+  description: >
+    REST API для управления плейлистами пользователя.
+servers:
+ - url: https://yandex.ru/v1
+paths:
+  /playlists/{playlist_id}:
+    patch:
+      summary: Обновление плейлиста
+      description: Частично обновляет параметры существующего плейлиста пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: playlist_id
+         in: path
+         required: true
+         description: Уникальный идентификатор плейлиста.
+         schema:
+           type: integer
+           example: 12
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePlaylistRequest'
+      responses:
+        '200':
+          description: Плейлист успешно обновлен.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaylistResponse'
+        '400':
+          description: Неверное значение параметра запроса, передана пустая строка или превышен лимит символов.
+        '401':
+          description: Не передан или недействителен токен авторизации.
+        '404':
+          description: Плейлист с указанным `playlist_id` не найден.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    UpdatePlaylistRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          example: Фоновая музыка
+        is_public:
+          type: boolean
+          example: false
+        description:
+          type: string
+          nullable: true
+          example: null
+    PlaylistResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 12
+        title:
+          type: string
+          example: Фоновая музыка
+        description:
+          type: string
+          nullable: true
+          example: null
+        is_public:
+          type: boolean
+          example: false
+        tracks_count: 
+          type: integer
+          example: 60
+        updated_at:
+          format: date-time
+          type: string
+          example: "2026-11-27T09:00:00Z"
+        
