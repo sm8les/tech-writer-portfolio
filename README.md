@@ -17,13 +17,18 @@
 
 #### 1.1. Пользовательская документация
 
-- **[Яндекс Музыка: создание плейлиста](yandex-music/user-guide-create-playlist.md)** — пошаговая инструкция для мобильного приложения и компьютерной версии.
-- **[Яндекс Музыка: загрузка трека в плейлист](yandex-music/user-guide-add-track.md)** — пошаговая инструкция с предусловиями, частыми вопросами, проблемами и решениями и блок-схемой.
+- **[Создание плейлиста](yandex-music/userguide-create-playlist.md)** — пошаговая инструкция для мобильного приложения и компьютерной версии.
+- **[Загрузка трека в плейлист](yandex-music/userguide-add-track.md)** — пошаговая инструкция с предусловиями, частыми вопросами, проблемами и решениями и блок-схемой.
 
 #### 1.2. API-документация
 
-- **[Яндекс Музыка: создание плейлиста REST API](yandex-music/api-create-playlist-post.md)** — описание метода `POST` с таблицами заголовков, параметров тела запроса, примерами JSON и кодами ответов сервера.
-- **[Яндекс Музыка: создание плейлиста OpenAPI 3.0](yandex-music/openapi-create-playlist-post.yaml)** — метод `POST`.
+##### 1.2.1. REST API
+
+- **[Создание плейлиста](yandex-music/restapi-create-playlist-post.md)** — описание метода `POST`.
+
+##### 1.2.2. OpenAPI 3.0
+
+- **[Создание плейлиста](yandex-music/openapi-create-playlist-post.yaml)** — описание метода `POST /v1/playlists` в формате `YAML`.
 
 ---
 
@@ -31,12 +36,23 @@
 
 #### 2.1. Пользовательская документация
 
-- **[Pinterest: создание доски и сохранение пина](pinterest/user-guide-create-board-save-pin.md)** — пошаговая инструкция для мобильного приложения и компьютерной версии, частые вопросы.
+- **[Создание доски и сохранение пина](pinterest/userguide-create-board-save-pin.md)** — пошаговая инструкция для мобильного приложения и компьютерной версии, частые вопросы.
 
 #### 2.2. API-документация
 
-- **[Pinterest: создание доски REST API](pinterest/api-create-board-post.md)** — описание метода `POST` с таблицами заголовков, параметров тела запроса, примерами JSON и кодами ответов сервера.
-- **[Pinterest: создание доски OpenAPI 3.0](pinterest/openapi-create-board-post.yaml)** — метод `POST`.
+##### 2.2.1. REST API
+
+- **[Создание доски](pinterest/restapi-create-board-post.md)** — описание метода `POST`.
+- **[Удаление пина с доски](pinterest/restapi-delete-pin-delete.md)** — описание метода `DELETE`.
+- **[Получение списка пинов на доске](pinterest/restapi-get-pins-get.md)** — описание метода `GET`.
+- **[Обновление доски](pinterest/restapi-update-board-patch.md)** — описание метода `PATCH`.
+
+##### 2.2.2. OpenAPI 3.0
+
+- **[Создание доски](pinterest/openapi-create-board-post.yaml)** — описание метода `POST /v5/boards` в формате `YAML`.
+- **[Удаление пина с доски](pinterest/openapi-delete-pin-delete.yaml)** — описание метода `DELETE /v5/boards/{board_id}/pins/{pin_id}` в формате `YAML`.
+- **[Получение списка пинов на доске](pinterest/openapi-get-pins-get.yaml)** — описание метода `GET /v5/boards/{board_id}/pins` в формате `YAML`.
+- **[Обновление доски](pinterest/openapi-update-board-patch.yaml)** — описание метода `PATCH /v5/boards/{board_id}` в формате `YAML`.
 
 ---
 

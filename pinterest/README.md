@@ -15,11 +15,22 @@
 
 ### 1. Пользовательская документация
 
-- **[Pinterest: создание доски и сохранение пина](user-guide-create-board-save-pin.md)** — пошаговая инструкция для мобильного приложения и компьютерной версии, частые вопросы.
+- **[Создание доски и сохранение пина](userguide-create-board-save-pin.md)** — пошаговая инструкция для мобильного приложения и компьютерной версии, частые вопросы.
+
+---
 
 ### 2. API-документация
 
-- **[Pinterest: создание доски REST API](restapi-create-board-post.md)** — описание метода `POST` с таблицами заголовков, параметров тела запроса, примерами JSON и кодами ответов сервера.
-- **[Pinterest: создание доски OpenAPI 3.0](openapi-create-board-post.yaml)** — описание метода `POST /v5/boards` в формате `YAML`.
+#### 2.1. REST API
 
+- **[Создание доски](restapi-create-board-post.md)** — описание метода `POST`.
+- **[Удаление пина с доски](restapi-delete-pin-delete.md)** — описание метода `DELETE`.
+- **[Получение списка пинов на доске](restapi-get-pins-get.md)** — описание метода `GET`.
+- **[Обновление доски](restapi-update-board-patch.md)** — описание метода `PATCH`.
 
+#### 2.2. OpenAPI 3.0
+
+- **[Cоздание доски](openapi-create-board-post.yaml)** — описание метода `POST /v5/boards` в формате `YAML`.
+- **[Удаление пина с доски](openapi-delete-pin-delete.yaml)** — описание метода `DELETE /v5/boards/{board_id}/pins/{pin_id}` в формате `YAML`.
+- **[Получение списка пинов на доске](openapi-get-pins-get.yaml)** — описание метода `GET /v5/boards/{board_id}/pins` в формате `YAML`.
+- **[Обновление доски](openapi-update-board-patch.yaml)** — описание метода `PATCH /v5/boards/{board_id}` в формате `YAML`.
