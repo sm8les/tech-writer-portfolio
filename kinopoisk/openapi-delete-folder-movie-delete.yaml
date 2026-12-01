@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Kinopoisk API Delete Movie
+  version: 1.0.0
+  description: >
+    REST API для управления фильмами в папке пользователя.
+servers:
+ - url: https://kinopoisk.ru/v1
+paths:
+  /folders/{folder_id}/movies/{movie_id}:
+    delete:
+      summary: Удаление фильма из папки
+      description: Удаляет фильм из папки пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: folder_id
+         in: path
+         required: true
+         description: Уникальный идентификатор папки.
+         schema:
+           type: string
+           example: "fld_30912"
+       - name: movie_id
+         in: path
+         required: true
+         description: Уникальный идентификатор фильма.
+         schema:
+           type: integer
+           example: 502834
+      responses:
+        '204':
+          description: Фильм успешно удален из папки. Тело ответа отсутствует.
+        '401':
+          description: Не передан токен авторизации или указан недействительный токен.
+        '404':
+          description: Папка с указанным `folder_id` не найден или фильм с указанным `movie_id` в папке не найден.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
