@@ -30,7 +30,7 @@
 - **Названия файлов**
     - Руководство пользователя: `userguide-<action>-<resource>.md`.
     - Скриншоты: `screen-pc/mob-<action>-<resource>.png`.
-    - Иконки: `icon-pc/mob-<name>.png`.
+    - Иконки: `icon-pc/mob-<name>.png` (если значки одинаковые, то можно не использовать `pc/mob`.).
     - REST API: `restapi-<action>-<resource>-<method>.md`.
     - OpenAPI: `openapi-<action>-<resource>-<method>.yaml`.
     - Стайлгайды: `text/visual/restapi-styleguide.md`, `openapi-styleguide.yaml`.
