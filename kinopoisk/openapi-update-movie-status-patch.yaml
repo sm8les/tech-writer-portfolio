@@ -1,0 +1,76 @@
+openapi: 3.0.3
+info:
+  title: Kinopoisk API Update Movie
+  version: 1.0.0
+  description: >
+    REST API для управления добавленными фильмами в аккаунте пользователя.
+servers:
+ - url: https://kinopoisk.ru/v1
+paths:
+  /movies/{movie_id}/status:
+    patch:
+      summary: Обновление оценки и статуса просмотра фильма
+      description: Частично обновляет параметры добавленного фильма в аккаунте пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: movie_id
+         in: path
+         required: true
+         description: Уникальный идентификатор фильма.
+         schema:
+           type: integer
+           example: 502834
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMovieRequest'
+      responses:
+        '200':
+          description: Параметры фильма успешно обновлены.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MovieResponse'
+        '400':
+          description: Некорректный формат запроса или оценка вне диапазона 1–10.
+        '401':
+          description: Не передан или недействителен токен авторизации.
+        '404':
+          description: Фильм с указанным `movie_id` не найден.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    UpdateMovieRequest:
+      type: object
+      properties:
+        user_rating:
+          type: integer
+          nullable: true
+          example: 7
+        is_watched:
+          type: boolean
+          example: true
+    MovieResponse:
+      type: object
+      properties:
+        movie_id:
+          type: integer
+          example: 502834
+        user_rating:
+          type: integer
+          nullable: true
+          example: 7
+        is_watched:
+          type: boolean
+          example: true
+        updated_at:
+          format: date-time
+          type: string
+          example: "2026-12-01T08:30:00Z"
+        

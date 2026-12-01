@@ -1,0 +1,99 @@
+
+openapi: 3.0.3
+info:
+  title: Kinopoisk API Get Movies
+  version: 1.0.0
+  description: >
+    REST API для управления фильмами в папке пользователя.
+servers:
+ - url: https://kinopoisk.ru/v1
+paths:
+  /folders/{folder_id}/movies:
+    get:
+      summary: Получение списка фильмов в папке
+      description: Возвращает список фильмов в папке пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: folder_id
+         in: path
+         required: true
+         description: Уникальный идентификатор папки.
+         schema:
+           type: string
+           example: "fld_30912"
+       - name: limit
+         in: query
+         required: false
+         description: Количество фильмов на одной странице (от 1 до 100).
+         schema:
+           type: integer
+           default: 20
+       - name: offset
+         in: query
+         required: false
+         description: Количество фильмов, которое нужно пропустить от начала списка.
+         schema:
+           type: integer
+           default: 0  
+      responses:
+        '200':
+          description: Список фильмов получен.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FolderMoviesResponse'
+        '400':
+          description: Неверное значение параметра запроса.
+        '401':
+          description: Не передан токен авторизации или указан недействительный токен.
+        '404':
+          description: Папка с указанным `folder_id` не найдена.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    FolderMoviesResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Movie'
+        total:
+          type: integer
+          example: 60
+        limit:
+          type: integer
+          example: 20
+        offset:
+          type: integer
+          example: 0
+    Movie:
+      type: object
+      required:
+      - movie_id
+      - title
+      - user_rating
+      - is_watched
+      - added_at
+      properties:
+        movie_id:
+          type: integer
+          example: 502834
+        title:
+          type: string
+          example: Интерстеллар
+        user_rating:
+          type: integer
+          nullable: true
+          example: 9
+        is_watched:
+          type: boolean
+          example: true
+        added_at:
+          format: date-time
+          type: string
+          example: "2026-12-01T08:30:00Z"

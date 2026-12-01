@@ -103,14 +103,36 @@
 - **[Обновление подборки избранного](ozon/openapi-update-collection-patch.yaml)** — описание метода `PATCH /v1/favorites/collections/{collection_id}` в формате `YAML`.
 
 ---
+### 5. Документация Кинопоиска
 
-### 5. Рефакторинг
+#### 5.1. Пользовательская документация
+
+- **[Добавление фильма в папку и выставление оценки](kinopoisk/userguide-folders-raiting.md)** — пошаговая инструкция для мобильного приложения и компьютерной версии, частые вопросы, проблемы и решения, блок-схема.
+- **[Создание папки](kinopoisk/userguide-create-folder.md)** — пошаговая инструкция для компьютерной версии.
+
+#### 5.2. API-документация
+
+##### 5.2.1. REST API
+
+- **[Удаление фильма из папки](kinopoisk/restapi-delete-folder-movie-delete.md)** — описание метода `DELETE`.
+- **[Получение списка фильмов в папке](kinopoisk/restapi-get-folder-movies-get.md)** — описание метода `GET`.
+- **[Обновление оценки и статуса просмотра фильма](kinopoisk/restapi-update-movie-status-patch.md)** — описание метода `PATCH`.
+
+##### 5.2.2. OpenAPI 3.0
+
+- **[Удаление фильма из папки](kinopoisk/openapi-delete-folder-movie-delete.yaml)** — описание метода `DELETE /v1/folders/{folder_id}/movies/{movie_id}` в формате `YAML`.
+- **[Получение списка фильмов в папке](kinopoisk/openapi-get-folder-movies-get.yaml)** — описание метода `GET /v1/folders/{folder_id}/movies` в формате `YAML`.
+- **[Обновление оценки и статуса просмотра фильма](kinopoisk/openapi-update-movie-status-patch.yaml)** — описание метода `PATCH /v1/movies/{movie_id}/status` в формате `YAML`.
+
+---
+
+### 6. Рефакторинг
 
 - **[Wildberries: отмена заказа и статусы доставки](refactoring/faq-wb.md)** — рефакторинг реального текста справки: устранение канцелярита, разделение инструкции для сайта и приложения, блок-схема.
 
 ---
 
-### 6. Стайлгайды
+### 7. Стайлгайды
 
 - **[Текстовый стайлгайд](styleguides/text-styleguide.md)** — стандарты оформления документации.
 - **[Стайлгайд для скриншотов](styleguides/visual-styleguide.md)** — стандарты подготовки скриншотов в Figma.
