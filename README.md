@@ -8,6 +8,7 @@
 - **Редакторы:** VS Code.
 - **Скриншоты:** Figma.
 - **Контроль версий:** Git, GitHub.
+- **API-документация:** OpenAPI 3.0, Swagger Editor, Swagger UI.
 
 ---
 
