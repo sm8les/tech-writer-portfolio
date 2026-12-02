@@ -74,10 +74,14 @@
 
 ##### 3.2.1. REST API
 
+- **[Создание перевода по номеру телефона](alfabank/restapi-create-transfer-post.md)** — описание метода `POST`.
+- **[Получение истории операций по карте](alfabank/restapi-get-card-transactions-get.md)** — описание метода `GET`.
 - **[Обновление лимита на онлайн-покупки в день](alfabank/restapi-update-card-limits-patch.md)** — описание метода `PATCH`.
 
 ##### 3.2.2. OpenAPI 3.0
 
+- **[Создание перевода по номеру телефона](alfabank/openapi-create-transfer-post.yaml)** — описание метода `POST /v1/transfers` в формате `YAML`.
+- **[Получение истории операций по карте](alfabank/openapi-get-card-transactions-get.yaml)** — описание метода `GET /v1/cards/{card_id}/transactions` в формате `YAML`.
 - **[Обновление лимита на онлайн-покупки в день](alfabank/openapi-update-card-limits-patch.yaml)** — описание метода `PATCH /v1/cards/{card_id}/limits` в формате `YAML`.
 
 ---

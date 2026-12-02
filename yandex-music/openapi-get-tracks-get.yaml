@@ -1,7 +1,7 @@
 
 openapi: 3.0.3
 info:
-  title: Яндекс Музыка API Get Tracks
+  title: Yandex Music API Get Tracks
   version: 1.0.0
   description: >
     REST API для управления треками пользователя.
