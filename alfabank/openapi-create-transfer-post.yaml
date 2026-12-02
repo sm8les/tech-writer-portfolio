@@ -1,0 +1,108 @@
+
+openapi: 3.0.3
+info:
+  title: Alfabank API Post Transfer
+  version: 1.0.0
+  description: >
+    REST API для управления денежными переводами пользователя.
+servers:
+ - url: https://alfabank.ru/v1
+paths:
+  /transfers:
+    post:
+      summary: Создание перевода по номеру телефона
+      description: Создает мгновенный перевод денежных средств с карты пользователя по номеру телефона получателя через Систему быстрых платежей (СБП).
+      security:
+       - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTransferRequest'
+      responses:
+        '201':
+          description: Перевод успешно выполнен.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transfer'
+        '400':
+          description: Неверный формат данных или сумма вне допустимого диапазона.
+        '401':
+          description: Не передан токен авторизации или указан недействительный токен.
+        '403':
+          description: Карта списания заблокирована или переводы по ней запрещены.
+        '409':
+          description: Перевод с указанным `request_id` уже был создан ранее (дубликат операции).
+        '422':
+          description: Недостаточно средств на карте или превышен суточный лимит переводов.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    CreateTransferRequest:
+      type: object
+      required:
+       - request_id
+       - source_card_id
+       - amount
+       - recipient
+      properties:
+        request_id:
+          type: string
+          example: "tx_20261202_001"
+        source_card_id:
+          type: string
+          example: "card_998877"
+        amount:
+          type: number
+          minimum: 10.00
+          maximum: 100000.00
+          example: 2500.00
+        currency:
+          type: string
+          enum: [RUB, USD, EUR]
+          default: RUB
+        recipient:
+          $ref: '#/components/schemas/Recipient'
+        comment:
+          type: string
+          maxLength: 140
+          nullable: true
+          default: null
+    Transfer:
+      type: object
+      properties:
+        transfer_id:
+          type: string
+          example: "tr_774120"
+        status:
+          type: string
+          enum: [PROCESSING, COMPLETED, FAILED]
+          example: "COMPLETED"
+        amount:
+          type: number
+          example: 2500.00
+        currency:
+          type: string
+          enum: [RUB, USD, EUR]
+          example: RUB
+        recipient:
+          $ref: '#/components/schemas/Recipient'
+        created_at:
+          type: string
+          format: date-time
+          example: "2026-12-02T07:10:00Z"
+    Recipient:
+      type: object
+      properties:
+        phone:
+          type: string
+          example: "+79991234567"
+        bank_name:
+          type: string
+          example: "Т-Банк"
+    
