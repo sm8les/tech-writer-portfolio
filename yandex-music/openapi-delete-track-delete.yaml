@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Яндекс Музыка API Delete Track
+  title: Yandex Music API Delete Track
   version: 1.0.0
   description: >
     REST API для управления треками пользователя.

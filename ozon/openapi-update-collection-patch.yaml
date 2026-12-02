@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Ozon API Update Collection
+  title: Ozon API Patch Collection
   version: 1.0.0
   description: >
     REST API для управления подборками пользователя.

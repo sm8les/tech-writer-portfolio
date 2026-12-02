@@ -1,7 +1,7 @@
 
 openapi: 3.0.3
 info:
-  title: Pinterest API Boards
+  title: Pinterest API Post Boards
   version: 1.0.0
   description: >
     REST API для управления досками пользователя.

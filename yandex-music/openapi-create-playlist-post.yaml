@@ -1,7 +1,7 @@
 
 openapi: 3.0.3
 info:
-  title: Яндекс Музыка API Playlists
+  title: Yandex Music API Post Playlists
   version: 1.0.0
   description: >
     REST API для управления плейлистами пользователя

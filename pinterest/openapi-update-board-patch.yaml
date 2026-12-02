@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Pinterest API Update Board
+  title: Pinterest API Patch Board
   version: 1.0.0
   description: >
     REST API для управления досками пользователя.
