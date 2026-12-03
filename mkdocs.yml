@@ -1,0 +1,77 @@
+site_name: Портфолио технического писателя — Олеся (sm8les)
+theme:
+  name: material
+  language: ru
+  
+nav:
+  - Главная: README.md
+  - Альфа-Банк:
+    - О разделе: alfabank/README.md
+    - Руководства пользователя:
+      - Перевод по номеру телефона через СБП: alfabank/userguide-sbp-transfer.md
+    - API-документация:
+      - Создание перевода по номеру телефона (REST API): alfabank/restapi-create-transfer-post.md
+      - Создание перевода по номеру телефона (OpenAPI): alfabank/openapi-create-transfer-post.yaml
+      - Получение истории операций по карте (REST API): alfabank/restapi-get-card-transactions-get.md
+      - Получение истории операций по карте (OpenAPI): alfabank/openapi-get-card-transactions-get.yaml
+      - Обновление лимита на онлайн-покупки в день (REST API): alfabank/restapi-update-card-limits-patch.md
+      - Обновление лимита на онлайн-покупки в день (OpenAPI): alfabank/openapi-update-card-limits-patch.yaml
+  - Кинопоиск:
+    - О разделе: kinopoisk/README.md
+    - Руководства пользователя:
+      - Добавление фильма в папку и выставление оценки: kinopoisk/userguide-folders-raiting.md
+      - Создание папки: kinopoisk/userguide-create-folder.md
+    - API-документация:
+      - Удаление фильма из папки (REST API): kinopoisk/restapi-delete-folder-movie-delete.md
+      - Удаление фильма из папки (OpenAPI): kinopoisk/openapi-delete-folder-movie-delete.yaml
+      - Получение списка фильмов в папке (REST API): kinopoisk/restapi-get-folder-movies-get.md
+      - Получение списка фильмов в папке (OpenAPI): kinopoisk/openapi-get-folder-movies-get.yaml
+      - Обновление оценки и статуса просмотра фильма (REST API): kinopoisk/restapi-update-movie-status-patch.md
+      - Обновление оценки и статуса просмотра фильма (OpenAPI): kinopoisk/openapi-update-movie-status-patch.yaml
+  - Ozon:
+    - О разделе: ozon/README.md
+    - Руководства пользователя:
+      - Добавление товара в избранное и создание подборки: ozon/userguide-favorites.md
+    - API-документация:
+      - Удаление товара из избранного (REST API): ozon/restapi-delete-favorites-delete.md
+      - Удаление товара из избранного (OpenAPI): ozon/openapi-delete-favorites-delete.yaml
+      - Получение списка товаров в избранном (REST API): ozon/restapi-get-favorites-get.md
+      - Получение списка товаров в избранном (OpenAPI): ozon/openapi-get-favorites-get.yaml
+      - Обновление подборки избранного (REST API): ozon/restapi-update-collection-patch.md
+      - Обновление подборки избранного (OpenAPI): ozon/openapi-update-collection-patch.yaml
+  - Pinterest:
+    - О разделе: pinterest/README.md
+    - Руководства пользователя:
+      - Создание доски и сохранение пина: pinterest/userguide-create-board-save-pin.md
+    - API-документация:
+      - Создание доски (REST API): pinterest/restapi-create-board-post.md
+      - Создание доски (OpenAPI): pinterest/openapi-create-board-post.yaml
+      - Удаление пина с доски (REST API): pinterest/restapi-delete-pin-delete.md
+      - Удаление пина с доски (OpenAPI): pinterest/openapi-delete-pin-delete.yaml
+      - Получение списка пинов на доске (REST API): pinterest/restapi-get-pins-get.md
+      - Получение списка пинов на доске (OpenAPI): pinterest/openapi-get-pins-get.yaml
+      - Обновление доски (REST API): pinterest/restapi-update-board-patch.md
+      - Обновление доски (OpenAPI): pinterest/openapi-update-board-patch.yaml
+  - Яндекс Музыка:
+    - О разделе: yandex-music/README.md
+    - Руководства пользователя:
+      - Создание плейлиста: yandex-music/userguide-create-playlist.md
+      - Загрузка трека в плейлист: yandex-music/userguide-add-track.md
+    - API-документация:
+      - Создание плейлиста (REST API): yandex-music/restapi-create-playlist-post.md
+      - Создание плейлиста (OpenAPI): yandex-music/openapi-create-playlist-post.yaml
+      - Удаление трека из плейлиста (REST API): yandex-music/restapi-delete-track-delete.md
+      - Удаление трека из плейлиста (OpenAPI): yandex-music/openapi-delete-track-delete.yaml
+      - Получение списка треков в плейлисте (REST API): yandex-music/restapi-get-tracks-get.md
+      - Получение списка треков в плейлисте (OpenAPI): yandex-music/openapi-get-tracks-get.yaml
+      - Обновление плейлиста (REST API): yandex-music/restapi-update-playlist-patch.md
+      - Обновление плейлиста (OpenAPI): yandex-music/openapi-update-playlist-patch.yaml
+  - Refactoring:
+    - Wildberries:
+      - Отмена заказа и статусы доставки: refactoring/faq-wb.md
+  - Стайлгайды и глоссарий: 
+    - Текстовый стайлгайд: styleguides/text-styleguide.md 
+    - Стайлгайд для скриншотов: styleguides/visual-styleguide.md 
+    - Стайлгайд REST API: styleguides/restapi-styleguide.md 
+    - Стайлгайд OpenAPI: styleguides/openapi-styleguide.yaml 
+    - Глоссарий терминов: styleguides/glossary.md
