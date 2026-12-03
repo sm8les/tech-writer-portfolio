@@ -35,8 +35,3 @@
 - **[Удаление трека из плейлиста](openapi-delete-track-delete.yaml)** — описание метода `DELETE /v1/playlists/{playlist_id}/tracks/{track_id}` в формате `YAML`.
 - **[Получение списка треков в плейлисте](openapi-get-tracks-get.yaml)** — описание метода `GET /v1/playlists/{playlist_id}/tracks` в формате `YAML`.
 - **[Обновление плейлиста](openapi-update-playlist-patch.yaml)** — описание метода `PATCH /v1/playlists/{playlist_id}` в формате `YAML`.
-
-
-
-
-

@@ -108,6 +108,7 @@
 - **[Обновление подборки избранного](ozon/openapi-update-collection-patch.yaml)** — описание метода `PATCH /v1/favorites/collections/{collection_id}` в формате `YAML`.
 
 ---
+
 ### 5. Документация Кинопоиска
 
 #### 5.1. Пользовательская документация
@@ -143,4 +144,3 @@
 - **[Стайлгайд для скриншотов](styleguides/visual-styleguide.md)** — стандарты подготовки скриншотов в Figma.
 - **[Стайлгайд REST API](styleguides/restapi-styleguide.md)** — шаблон заполнения инструкции REST API.
 - **[Стайлгайд OpenAPI](styleguides/openapi-styleguide.yaml)** — шаблон заполнения инструкции OpenAPI.
-
