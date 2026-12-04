@@ -52,6 +52,13 @@ nav:
       - Получение списка пинов на доске (OpenAPI): pinterest/openapi-get-pins-get.yaml
       - Обновление доски (REST API): pinterest/restapi-update-board-patch.md
       - Обновление доски (OpenAPI): pinterest/openapi-update-board-patch.yaml
+  - ВКонтакте:
+    - О разделе: vk/README.md
+    - Руководства пользователя:
+      - Отложенная публикация записи на стене ВКонтакте: vk/userguide-scheduled-posts.md
+    - API-документация:
+      - Создание записи на стене (REST API): vk/restapi-create-wall-entry-post.md
+      - Создание записи на стене (OpenAPI): vk/openapi-create-wall-entry-post.yaml
   - Яндекс Музыка:
     - О разделе: yandex-music/README.md
     - Руководства пользователя:
