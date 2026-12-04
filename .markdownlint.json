@@ -4,5 +4,6 @@
     "MD007": { "indent": 4 },
     "MD013": false,
     "MD033": { "allowed_elements": ["img"] },
-    "MD060": false
+    "MD060": false,
+    "siblings_only": true
 }

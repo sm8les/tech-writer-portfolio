@@ -1,0 +1,92 @@
+
+openapi: 3.0.3
+info:
+  title: VK API Post Wall Entry
+  version: 1.0.0
+  description: >
+    REST API для управления стеной пользователя.
+servers:
+ - url: https://vk.ru/v1
+paths:
+  /walls/{owner_id}/posts:
+    post:
+      summary: Создание записи на стене
+      description: Создает запись на стене пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+      - name: owner_id
+        in: path
+        required: true
+        description: Уникальный идентификатор владельца стены.
+        schema:
+          type: string
+          example: "user_441209"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateWallEntryRequest'
+      responses:
+        '201':
+          description: Пост успешно создан.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WallEntry'
+        '400':
+          description: Не передано обязательное поле, передана пустая строка или превышен лимит символов.
+        '401':
+          description: Не передан токен авторизации или указан недействительный токен.
+        '403':
+          description: Не хватает прав выкладывать пост на чужой стене. 
+        '409':
+          description: Пост с указанным `request_id` уже был создан ранее.
+        '422':
+          description:  Время отложенной публикации указано в прошлом (меньше текущего времени).
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    CreateWallEntryRequest:
+      type: object
+      required:
+       - request_id
+       - message
+      properties:
+        request_id:
+          type: string
+          example: "req_20261204_01"
+        message:
+          type: string
+          minLength: 1
+          maxLength: 16000
+          example: Текст публикации
+        friends_only:
+          type: boolean
+          default: false
+        publish_date:
+          type: integer
+          nullable: true
+          description: Время отложенной публикации в формате Unix timestamp
+          example: 1796400000
+    WallEntry:
+      type: object
+      properties:
+        post_id:
+          type: string
+          example: "post_778899"
+        message:
+          type: string
+          example: Текст публикации
+        friends_only:
+          type: boolean
+          example: false
+        publish_date:
+          type: integer
+          example: 1796400000
+        
+    
