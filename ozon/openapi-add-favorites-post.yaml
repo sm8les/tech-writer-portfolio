@@ -1,0 +1,76 @@
+
+openapi: 3.0.3
+info:
+  title: Ozon API Post Favorite Product
+  version: 1.0.0
+  description: >
+    REST API для управления товарами в разделе «Избранное» пользователя.
+servers:
+ - url: https://ozon.ru/v1
+paths:
+  /favorites:
+    post:
+      summary: Добавление товара в избранное
+      description: Добавляет товар в раздел «Избранное» пользователя.
+      security:
+       - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFavoriteProductRequest'
+      responses:
+        '201':
+          description: Товар успешно добавлен в избранное.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoriteProduct'
+        '400':
+          description: Не передано обязательное поле, передана пустая строка или превышен лимит символов или объектов.
+        '401':
+          description: Не передан токен авторизации или указан недействительный токен.
+        '404':
+          description: "Товар с указанным `product_id` или подборка с указанным `collection_id` не найдены."
+        '409':
+          description: "`request_id` уже был создан ранее (дубликат операции) или товар уже в избранном."
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    CreateFavoriteProductRequest:
+      type: object
+      required:
+       - request_id
+       - product_id
+      properties:
+        request_id:
+          type: string
+          example: "req_123456789"
+        product_id:
+          type: string
+          example: "prod_99812"
+        collection_id:
+          type: string
+          nullable: true
+          example: null
+    FavoriteProduct:
+      type: object
+      properties:
+        favorite_id:
+          type: string
+          example: fav_44102
+        product_id:
+          type: string
+          example: "prod_99812"
+        collection_id:
+          type: string
+          nullable: true
+          example: null
+        added_at:
+          format: date-time
+          type: string
+          example: "2026-12-07T10:00:00Z"
