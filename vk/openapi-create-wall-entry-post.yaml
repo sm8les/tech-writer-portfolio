@@ -55,16 +55,32 @@ components:
       type: object
       required:
        - request_id
-       - message
       properties:
         request_id:
           type: string
           example: "req_20261204_01"
         message:
           type: string
+          nullable: true
           minLength: 1
           maxLength: 16000
-          example: Текст публикации
+          description: Текст записи (обязателен, если не передан массив attachments).
+          example: "Сегодня хороший день"
+        attachments:
+          type: array
+          maxItems: 10
+          description: Список прикрепленных медиавложений.
+          items:
+            oneOf:
+             - $ref: '#/components/schemas/PhotoAttachment'
+             - $ref: '#/components/schemas/VideoAttachment'
+             - $ref: '#/components/schemas/AudioAttachment'
+            discriminator:
+              propertyName: type
+              mapping:
+                photo: '#/components/schemas/PhotoAttachment'
+                video: '#/components/schemas/VideoAttachment'
+                audio: '#/components/schemas/AudioAttachment'
         friends_only:
           type: boolean
           default: false
@@ -82,11 +98,85 @@ components:
         message:
           type: string
           example: Текст публикации
+        attachments:
+          type: array
+          description: Список прикрепленных медиавложений.
+          items:
+            oneOf:
+              - $ref: '#/components/schemas/PhotoAttachment'
+              - $ref: '#/components/schemas/VideoAttachment'
+              - $ref: '#/components/schemas/AudioAttachment'
+            discriminator:
+              propertyName: type
+              mapping:
+                photo: '#/components/schemas/PhotoAttachment'
+                video: '#/components/schemas/VideoAttachment'
+                audio: '#/components/schemas/AudioAttachment'
         friends_only:
           type: boolean
           example: false
         publish_date:
           type: integer
           example: 1796400000
+    PhotoAttachment:
+      type: object
+      required:
+       - type
+       - photo_id
+       - url
+      properties:
+        type:
+          type: string
+          example: "photo"
+        photo_id:
+          type: string
+          example: "photo_101"
+        url:
+          type: string
+          example: "https://vk.ru/images/photo_101.jpg"
+    VideoAttachment:
+      type: object
+      required:
+       - type
+       - video_id
+       - title
+       - duration
+      properties:
+        type:
+          type: string
+          example: "video"
+        video_id:
+          type: string
+          example: "video_206"
+        title:
+          type: string
+          example: "Клип"
+        duration:
+          type: integer
+          example: 240
+    AudioAttachment:
+      type: object
+      required:
+       - type
+       - audio_id
+       - artist
+       - title
+       - duration
+      properties:
+        type:
+          type: string
+          example: "audio"
+        audio_id:
+          type: string
+          example: "audio_505"
+        artist:
+          type: string
+          example: "Кино"
+        title:
+          type: string
+          example: "Группа крови"
+        duration:
+          type: integer
+          example: 285
         
     
