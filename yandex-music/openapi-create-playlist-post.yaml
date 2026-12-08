@@ -1,0 +1,76 @@
+
+openapi: 3.0.3
+info:
+  title: Yandex Music API Post Playlists
+  version: 1.0.0
+  description: >
+    REST API для управления плейлистами пользователя
+servers:
+ - url: https://yandex.ru/v1
+paths:
+  /playlists:
+    post:
+      summary: Создание нового плейлиста
+      description: Создает новый плейлист в аккаунте пользователя.
+      security:
+       - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePlaylistRequest'
+      responses:
+        '201':
+          description: Плейлист успешно создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Playlist'
+        '400':
+          description: Не передано поле title, передача пустая или превышен лимит символов.
+        '401':
+          description: Не передан или недействителен токен авторизации.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    CreatePlaylistRequest:
+      type: object
+      required:
+       - title
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 100
+          example: Спокойная музыка
+        is_public:
+          type: boolean
+          default: false
+        description:
+          type: string
+          nullable: true
+          example: Музыка для расслабления
+    Playlist:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 12
+        title:
+          type: string
+          example: Спокойная музыка
+        is_public:
+          type: boolean
+          example: false
+        description:
+          type: string
+          nullable: true
+          example: Музыка для расслабления
+        tracks_count:
+          type: integer
+          example: 0
+  

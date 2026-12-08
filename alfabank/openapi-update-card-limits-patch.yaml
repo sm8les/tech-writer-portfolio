@@ -1,0 +1,81 @@
+openapi: 3.0.3
+info:
+  title: Alfabank API Update Card Limits
+  version: 1.0.0
+  description: >
+    REST API для управления картой пользователя.
+servers:
+ - url: https://alfabank.ru/v1
+paths:
+  /cards/{card_id}/limits:
+    patch:
+      summary: Обновление лимита на онлайн-покупки в день
+      description: Обновляет лимиты на онлайн-покупки с карты пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: card_id
+         in: path
+         required: true
+         description: Уникальный идентификатор карты.
+         schema:
+           type: string
+           example: card_998877
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCardLimitsRequest'
+      responses:
+        '200':
+          description: Лимиты карты успешно обновлены.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardResponse'
+        '400':
+          description: Передано отрицательное значение лимита или неверный тип данных.
+        '401':
+          description: Не передан или недействителен токен авторизации.
+        '403':
+          description: Карта с указанным `card_id` заблокирована, изменение лимитов невозможно.
+        '404':
+          description: Карта с указанным `card_id` не найдена.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    UpdateCardLimitsRequest:
+      type: object
+      properties:
+        daily_online_limit:
+          type: number
+          nullable: true
+          example: 10000.50
+        is_online_enabled:
+          type: boolean
+          example: true
+    CardResponse:
+      type: object
+      properties:
+        card_id:
+          type: string
+          example: card_998877
+        masked_number:
+          type: string
+          example: "**** 4512"
+        daily_online_limit:
+          type: number
+          nullable: true
+          example: 10000.50
+        is_online_enabled:
+          type: boolean
+          example: true
+        updated_at:
+          format: date-time
+          type: string
+          example: "2026-11-27T11:00:00Z"
+        

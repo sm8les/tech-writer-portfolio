@@ -1,0 +1,91 @@
+
+openapi: 3.0.3
+info:
+  title: Ozon API Get Products
+  version: 1.0.0
+  description: >
+    REST API для управления товарами в разделе «Избранное» пользователя.
+servers:
+ - url: https://ozon.ru/v1
+paths:
+  /favorites:
+    get:
+      summary: Получение списка товаров в избранном
+      description: Возвращает список товаров из раздела «Избранное» пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: limit
+         in: query
+         required: false
+         description: Количество товаров на одной странице (от 1 до 100).
+         schema:
+           type: integer
+           default: 20
+       - name: offset
+         in: query
+         required: false
+         description: Количество товаров, которое нужно пропустить от начала списка.
+         schema:
+           type: integer
+           default: 0  
+      responses:
+        '200':
+          description: Список товаров получен.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoriteItemResponse'
+        '400':
+          description: Неверное значение параметра запроса.
+        '401':
+          description: Не передан токен авторизации или указан недействительный токен.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    FavoriteItemResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+        total:
+          type: integer
+          example: 60
+        limit:
+          type: integer
+          example: 20
+        offset:
+          type: integer
+          example: 0
+    Product:
+      type: object
+      required:
+      - product_id
+      - title
+      - price
+      - in_stock
+      - added_at
+      properties:
+        product_id:
+          type: integer
+          example: 1045892
+        title:
+          type: string
+          example: Беспроводные наушники
+        price:
+          type: number
+          example: 3490.50
+        in_stock:
+          type: boolean
+          example: true
+        added_at:
+          format: date-time
+          type: string
+          example: "2026-11-30T07:00:00Z"
+
+    

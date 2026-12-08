@@ -1,0 +1,85 @@
+openapi: 3.0.3
+info:
+  title: Pinterest API Patch Board
+  version: 1.0.0
+  description: >
+    REST API для управления досками пользователя.
+servers:
+ - url: http://pinterest.com/v5
+paths:
+  /boards/{board_id}:
+    patch:
+      summary: Обновление доски
+      description: Частично обновляет параметры существующей доски пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: board_id
+         in: path
+         required: true
+         description: Уникальный идентификатор доски.
+         schema:
+           type: integer
+           example: 10
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateBoardRequest'
+      responses:
+        '200':
+          description: Доска успешно обновлена.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BoardResponse'
+        '400':
+          description: Неверное значение параметра запроса, передана пустая строка или превышен лимит символов.
+        '401':
+          description: Не передан или недействителен токен авторизации.
+        '404':
+          description: Доска с указанным `board_id` не найдена.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    UpdateBoardRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          example: Готовка
+        description:
+          type: string
+          nullable: true
+          example: Кондитерские изделия
+        is_public:
+          type: boolean
+          example: true
+    BoardResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 10
+        title:
+          type: string
+          example: Готовка
+        description:
+          type: string
+          nullable: true
+          example: Кондитерские изделия
+        is_public:
+          type: boolean
+          example: false
+        pins_count: 
+          type: integer
+          example: 0
+        updated_at:
+          format: date-time
+          type: string
+          example: "2026-11-26T11:30:00Z"
+        

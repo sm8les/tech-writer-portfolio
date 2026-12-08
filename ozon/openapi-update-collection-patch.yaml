@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: Ozon API Patch Collection
+  version: 1.0.0
+  description: >
+    REST API для управления подборками пользователя.
+servers:
+ - url: https://ozon.ru/v1
+paths:
+  /favorites/collections/{collection_id}:
+    patch:
+      summary: Обновление подборки избранного
+      description: Частично обновляет параметры существующей подборки пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: collection_id
+         in: path
+         required: true
+         description: Уникальный идентификатор подборки.
+         schema:
+           type: string
+           example: col_88421
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCollectionRequest'
+      responses:
+        '200':
+          description: Подборка успешно обновлена.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionResponse'
+        '400':
+          description: Неверное значение параметра запроса, передана пустая строка или превышен лимит символов.
+        '401':
+          description: Не передан или недействителен токен авторизации.
+        '403':
+          description: Нет прав на редактирование чужой подборки.
+        '404':
+          description: Подборка с указанным `collection_id` не найдена.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    UpdateCollectionRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          example: Хобби
+        description:
+          type: string
+          nullable: true
+          example: null
+        cover:
+          type: string
+          nullable: true
+          example: null
+        is_public:
+          type: boolean
+          example: false
+    CollectionResponse:
+      type: object
+      properties:
+        collection_id:
+          type: string
+          example: col_88421
+        title:
+          type: string
+          example: Хобби
+        description:
+          type: string
+          nullable: true
+          example: null
+        cover:
+          type: string
+          nullable: true
+          example: null
+        is_public:
+          type: boolean
+          example: false
+        items_count: 
+          type: integer
+          example: 60
+        updated_at:
+          format: date-time
+          type: string
+          example: "2026-11-30T12:00:00Z"
+        

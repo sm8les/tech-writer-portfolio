@@ -1,0 +1,100 @@
+
+openapi: 3.0.3
+info:
+  title: Yandex Music API Get Tracks
+  version: 1.0.0
+  description: >
+    REST API для управления треками пользователя.
+servers:
+ - url: https://yandex.ru/v1
+paths:
+  /playlists/{playlist_id}/tracks:
+    get:
+      summary: Получение списка треков плейлиста
+      description: Возвращает список треков из указанного плейлиста пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: playlist_id
+         in: path
+         required: true
+         description: Уникальный идентификатор плейлиста.
+         schema:
+           type: integer
+           example: 12
+       - name: limit
+         in: query
+         required: false
+         description: Количество треков на одной странице (от 1 до 100).
+         schema:
+           type: integer
+           default: 20
+       - name: offset
+         in: query
+         required: false
+         description: Количество треков, которое нужно пропустить от начала списка.
+         schema:
+           type: integer
+           default: 0  
+      responses:
+        '200':
+          description: Список треков получен.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlaylistTracksResponse'
+        '400':
+          description: Неверное значение параметра запроса.
+        '401':
+          description: Не передан токен авторизации или указан недействительный токен.
+        '404':
+          description: Плейлист с указанным `playlist_id` не найден.
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    PlaylistTracksResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Track'
+        total:
+          type: integer
+          example: 60
+        limit:
+          type: integer
+          example: 20
+        offset:
+          type: integer
+          example: 0
+    Track:
+      type: object
+      required:
+      - id
+      - title
+      - artist
+      - duration_ms
+      - added_at
+      properties:
+        id:
+          type: string
+          example: "123456"
+        title:
+          type: string
+          example: Key
+        artist:
+          type: string
+          example: C418
+        duration_ms:
+          type: integer
+          example: 65000
+        added_at:
+          format: date-time
+          type: string
+          example: "2026-11-27T08:00:00Z"
+
+    
