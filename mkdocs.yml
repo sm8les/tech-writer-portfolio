@@ -1,4 +1,5 @@
 site_name: Портфолио технического писателя — Олеся (sm8les)
+docs_dir: .
 theme:
   name: material
   language: ru
