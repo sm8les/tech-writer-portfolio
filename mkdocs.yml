@@ -1,5 +1,7 @@
 site_name: Портфолио технического писателя — Олеся (sm8les)
 docs_dir: .
+use_directory_urls: false
+
 plugins:
   - search
   - same-dir
@@ -86,3 +88,9 @@ nav:
     - Стайлгайд REST API: styleguides/restapi-styleguide.md 
     - Стайлгайд OpenAPI: styleguides/openapi-styleguide.yaml 
     - Глоссарий терминов: styleguides/glossary.md
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
