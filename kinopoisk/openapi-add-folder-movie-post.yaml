@@ -1,0 +1,79 @@
+
+openapi: 3.0.3
+info:
+  title: Kinopoisk API Post Folder Movie
+  version: 1.0.0
+  description: >
+    REST API для управления папками пользователя.
+servers:
+ - url: https://kinopoisk.ru/v1
+paths:
+  /folders/{folder_id}/movies:
+    post:
+      summary: Добавление фильма в папку
+      description: Добавляет фильм в папку пользователя.
+      security:
+       - bearerAuth: []
+      parameters:
+       - name: folder_id
+         in: path
+         required: true
+         description: Уникальный идентификатор папки.
+         schema:
+           type: string
+           example: "fld_77812"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFolderMovieRequest'
+      responses:
+        '201':
+          description: Фильм успешно добавлен в папку.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FolderMovie'
+        '400':
+          description: Не передано обязательное поле, передана пустая строка или превышен лимит символов.
+        '401':
+          description: Не передан токен авторизации или указан недействительный токен.
+        '404':
+          description: Фильм с указанным `movie_id` или папка с указанным `folder_id` не найдены.
+        '409':
+          description: "`request_id` уже был создан ранее (дубликат операции) или фильм уже в этой папке."
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    CreateFolderMovieRequest:
+      type: object
+      required:
+       - request_id
+       - movie_id
+      properties:
+        request_id:
+          type: string
+          example: "req_12345"
+        movie_id:
+          type: string
+          example: mov_44910
+    FolderMovie:
+      type: object
+      properties:
+        entry_id:
+          type: string
+          example: ent_90125
+        folder_id:
+          type: string
+          example: fld_77812
+        movie_id:
+          type: string
+          example: mov_44910
+        added_at:
+          format: date-time
+          type: string
+          example: "2026-12-08T09:00:00Z"
