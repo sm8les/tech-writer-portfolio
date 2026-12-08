@@ -5,6 +5,7 @@ use_directory_urls: false
 plugins:
   - search
   - same-dir
+  - swagger-ui-tag
 theme:
   name: material
   language: ru
@@ -64,7 +65,7 @@ nav:
       - Отложенная публикация записи на стене ВКонтакте: vk/userguide-scheduled-posts.md
     - API-документация:
       - Создание записи на стене (REST API): vk/restapi-create-wall-entry-post.md
-      - Создание записи на стене (OpenAPI): vk/openapi-create-wall-entry-post.yaml
+      - Создание записи на стене (Swagger UI): vk/swagger-create-wall-entry-post.md
   - Яндекс Музыка:
     - О разделе: yandex-music/README.md
     - Руководства пользователя:
